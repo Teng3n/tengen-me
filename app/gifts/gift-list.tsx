@@ -18,12 +18,16 @@ type GiftSort = "priority-high" | "priority-low" | "price-low" | "price-high";
 
 const reservationStorageKey = "tengen-gift-reservations-v1";
 const priceFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-function retailerName(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return "Retailer";
-  }
+const priorityLabels = ["", "Highest", "High", "Medium", "Low", "Lowest"];
+
+function GiftPriorityStamp({ priority }: { priority: number }) {
+  return (
+    <span className={`gift-priority-stamp gift-priority-stamp-${priority}`} aria-label={`Priority ${priority}: ${priorityLabels[priority]}`}>
+      <span>Priority</span>
+      <strong>{priority}</strong>
+      <em>{priorityLabels[priority]}</em>
+    </span>
+  );
 }
 
 function readReservationTokens() {
@@ -182,17 +186,14 @@ export function GiftList() {
           const ownReservation = gift.reserved && Boolean(tokens[gift.id]);
           return (
             <article className={`gift-card${gift.reserved ? " gift-card-reserved" : ""}`} key={gift.id}>
-              <div className="gift-card-topline">
-                <span className={`gift-priority gift-priority-${gift.priority}`}>Priority {gift.priority}</span>
-                <span>{retailerName(gift.url)}</span>
-              </div>
               {gift.imageUrl ? (
                 <a className="gift-card-image" href={gift.url} target="_blank" rel="noreferrer" aria-label={`View ${gift.title} at the retailer`}>
+                  <GiftPriorityStamp priority={gift.priority} />
                   {/* Retailer image hosts are arbitrary, so they cannot use a fixed Next Image allowlist. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={gift.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" />
                 </a>
-              ) : <div className="gift-card-image-placeholder">Image coming soon</div>}
+              ) : <div className="gift-card-image-placeholder"><GiftPriorityStamp priority={gift.priority} />Image coming soon</div>}
               <div className="gift-card-copy">
                 <h3>{gift.title}</h3>
                 {gift.note ? <p className="gift-note">{gift.note}</p> : null}
