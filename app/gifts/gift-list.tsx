@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { GiftPriorityStamp } from "../components/gift-priority-stamp";
 
 type Gift = {
   id: string;
@@ -18,17 +19,6 @@ type GiftSort = "priority-high" | "priority-low" | "price-low" | "price-high";
 
 const reservationStorageKey = "tengen-gift-reservations-v1";
 const priceFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const priorityLabels = ["", "Highest", "High", "Medium", "Low", "Lowest"];
-
-function GiftPriorityStamp({ priority }: { priority: number }) {
-  return (
-    <span className={`gift-priority-stamp gift-priority-stamp-${priority}`} aria-label={`Priority ${priority}: ${priorityLabels[priority]}`}>
-      <span>Priority</span>
-      <strong>{priority}</strong>
-      <em>{priorityLabels[priority]}</em>
-    </span>
-  );
-}
 
 function readReservationTokens() {
   try {

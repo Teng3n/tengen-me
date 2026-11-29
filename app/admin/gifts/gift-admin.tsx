@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { GiftPriorityStamp } from "../../components/gift-priority-stamp";
 
 type Gift = {
   id: string;
@@ -364,16 +365,17 @@ export function GiftAdmin() {
           {gifts.map((gift) => (
             <article className={`gift-card gift-admin-card${!gift.active ? " gift-admin-card-hidden" : ""}`} key={gift.id}>
               <div className="gift-card-topline">
-                <span className={`gift-priority gift-priority-${gift.priority}`}>Priority {gift.priority}</span>
-                <span>{gift.active ? retailerName(gift.url) : `Hidden · ${retailerName(gift.url)}`}</span>
+                <span className={`gift-admin-visibility${gift.active ? "" : " gift-admin-visibility-hidden"}`}>{gift.active ? "Visible" : "Hidden"}</span>
+                <span>{retailerName(gift.url)}</span>
               </div>
               {gift.imageUrl ? (
                 <a className="gift-card-image" href={gift.url} target="_blank" rel="noreferrer" aria-label={`View ${gift.title} at the retailer`}>
+                  <GiftPriorityStamp priority={gift.priority} />
                   {/* Retailer image hosts are arbitrary, so they cannot use a fixed Next Image allowlist. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={gift.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" />
                 </a>
-              ) : <div className="gift-card-image-placeholder">No image selected</div>}
+              ) : <div className="gift-card-image-placeholder"><GiftPriorityStamp priority={gift.priority} />No image selected</div>}
               <div className="gift-card-copy">
                 <h3>{gift.title}</h3>
                 {gift.note ? <p className="gift-note">{gift.note}</p> : null}
