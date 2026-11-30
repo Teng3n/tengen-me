@@ -4,7 +4,7 @@ import { GiftList } from "./gift-list";
 
 export const metadata: Metadata = {
   title: "Gift ideas · tengen.me",
-  description: "A simple, current list of gift ideas for Tengen.",
+  description: "A simple, current list of gift ideas.",
   openGraph: null,
   twitter: null,
 };

@@ -305,7 +305,7 @@ test("gift list keeps document metadata without a rich social card", async () =>
 
   const html = await response.text();
   assert.match(html, /<title>Gift ideas · tengen\.me<\/title>/i);
-  assert.match(html, /<meta name="description" content="A simple, current list of gift ideas for Tengen\."\/>/i);
+  assert.match(html, /<meta name="description" content="A simple, current list of gift ideas\."\/>/i);
   assert.doesNotMatch(html, /<meta property="og:/i);
   assert.doesNotMatch(html, /<meta name="twitter:/i);
 });
