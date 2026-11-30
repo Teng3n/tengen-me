@@ -299,6 +299,17 @@ test("server-renders the tengen.me home page", async () => {
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|ChatGPT/i);
 });
 
+test("gift list keeps document metadata without a rich social card", async () => {
+  const response = await render("/gifts");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /<title>Gift ideas · tengen\.me<\/title>/i);
+  assert.match(html, /<meta name="description" content="A simple, current list of gift ideas for Tengen\."\/>/i);
+  assert.doesNotMatch(html, /<meta property="og:/i);
+  assert.doesNotMatch(html, /<meta name="twitter:/i);
+});
+
 test("servers page presents the Enshrouded card without implementation notes", async () => {
   const response = await render("/servers");
   assert.equal(response.status, 200);
