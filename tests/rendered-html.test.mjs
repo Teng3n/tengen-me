@@ -288,13 +288,13 @@ test("server-renders the tengen.me home page", async () => {
   const html = await response.text();
   assert.match(html, /<title>tengen\.me · Servers, systems, and projects<\/title>/i);
   assert.match(html, /A home for the things I run, build, and keep online/);
-  assert.match(html, /Enshrouded/);
-  assert.match(html, /Checking status/);
+  assert.match(html, /Server status/);
   assert.match(html, /class="wordmark-block theme-toggle"/);
   assert.match(html, /Switch to dark mode/);
   assert.match(html, /data-theme="light"/);
   const primaryNav = html.match(/<nav class="primary-nav"[^>]*>(.*?)<\/nav>/)?.[1] ?? "";
   assert.doesNotMatch(primaryNav, /href="\/status"/);
+  assert.doesNotMatch(html, /Enshrouded|Checking status|Servers, projects, and a little bit about me|Things I&apos;m building|Meet Tengen/i);
   assert.doesNotMatch(html, /Now building|Pacific Northwest|Public status|Owner access|Built to grow|A graceful status layer/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|ChatGPT/i);
 });
@@ -310,21 +310,15 @@ test("gift list keeps document metadata without a rich social card", async () =>
   assert.doesNotMatch(html, /<meta name="twitter:/i);
 });
 
-test("servers page presents the Enshrouded card without implementation notes", async () => {
+test("servers page presents a clear no-active-server state", async () => {
   const response = await render("/servers");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /The machines behind the worlds/);
-  assert.match(html, /server-game-banner-enshrouded/);
-  assert.match(html, /Server schedule/);
-  assert.match(html, /Daily startup time/);
-  assert.match(html, /Sunday–Thursday shutdown/);
-  assert.match(html, /Friday–Saturday shutdown/);
-  assert.match(html, /12:00 PM/);
-  assert.doesNotMatch(html, /Planned overnight|recorded but excluded|Scheduled downtime excluded|Waiting for the first host report/i);
-  assert.match(html, /Server history/);
-  assert.match(html, /Last 30 days/);
-  assert.doesNotMatch(html, /Connection plan|Public data boundary|Public-safe availability|control plane/i);
+  assert.match(html, /No active game server/);
+  assert.match(html, /There isn&#x27;t a current world up and running right now/);
+  assert.match(html, /Between worlds/);
+  assert.match(html, /When the next server goes live/);
+  assert.doesNotMatch(html, /Enshrouded|server-game-banner|Server schedule|Server history|Daily startup time/i);
 });
 
 test("status page reads as a visitor-facing availability summary", async () => {

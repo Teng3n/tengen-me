@@ -1,31 +1,21 @@
-import { ServerStatusCard } from "../components/server-status-card";
-import { ServerHistoryPanel } from "../components/server-history-panel";
 import { SiteShell } from "../components/site-shell";
-import { enshroudedServer } from "../lib/server-status";
-import { SERVER_SCHEDULE } from "../../shared/server-schedule";
 
-export const metadata = { title: "Servers · tengen.me", description: "Current dedicated-server status and availability." };
+export const metadata = { title: "Servers · tengen.me", description: "There is no active game server right now." };
 
 export default function ServersPage() {
   return (
     <SiteShell>
       <main className="inner-page section-shell">
-        <header className="page-heading"><p className="eyebrow"><span /> Servers</p><h1>The machines behind the worlds.</h1></header>
-        <div className="server-directory">
-          <ServerStatusCard server={enshroudedServer} />
-        </div>
-        <section className="server-schedule-panel" aria-labelledby="server-schedule-heading">
-          <header>
-            <div><p className="section-kicker">Expected availability</p><h2 id="server-schedule-heading">Server schedule</h2></div>
-            <span>{SERVER_SCHEDULE.timeZoneLabel}</span>
-          </header>
-          <dl>
-            <div><dt>Daily startup time</dt><dd>{SERVER_SCHEDULE.dailyStartLabel}</dd></div>
-            <div><dt>Sunday–Thursday shutdown</dt><dd>{SERVER_SCHEDULE.weekdayShutdownLabel}</dd></div>
-            <div><dt>Friday–Saturday shutdown</dt><dd>{SERVER_SCHEDULE.weekendShutdownLabel}</dd></div>
-          </dl>
+        <header className="page-heading compact-heading">
+          <p className="eyebrow"><span /> Servers</p>
+          <h1>No active game server.</h1>
+          <p>There isn&apos;t a current world up and running right now.</p>
+        </header>
+        <section className="server-empty-state" aria-labelledby="server-empty-heading">
+          <p className="section-kicker">Current status</p>
+          <h2 id="server-empty-heading">Between worlds.</h2>
+          <p>When the next server goes live, its status and connection details will appear here.</p>
         </section>
-        <ServerHistoryPanel />
       </main>
     </SiteShell>
   );
