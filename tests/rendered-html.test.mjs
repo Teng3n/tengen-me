@@ -326,6 +326,10 @@ test("status page reads as a visitor-facing availability summary", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /A quick look at what/);
+  assert.match(html, /Game server/);
+  assert.match(html, /No active server/);
+  assert.match(html, /inactive-label[^>]*>Inactive/);
+  assert.doesNotMatch(html, /Enshrouded|Checking status/);
   assert.doesNotMatch(html, /status bridge|status API|integration|paired/i);
 });
 
@@ -342,10 +346,11 @@ test("about and projects pages render their presentation details", async () => {
   assert.match(projectsHtml, /Guild Tools/);
   assert.match(projectsHtml, /https:\/\/vitality-mop\.pages\.dev/);
   assert.match(projectsHtml, /https:\/\/might-forever\.pages\.dev/);
-  assert.match(projectsHtml, /project-status project-status-pending/);
   assert.match(projectsHtml, /Dedicated server/);
-  assert.match(projectsHtml, /Current server/);
-  assert.match(projectsHtml, /project-current-server[^>]*>Enshrouded/);
+  assert.match(projectsHtml, /No current server/);
+  assert.match(projectsHtml, /No game server is active right now/);
+  assert.match(projectsHtml, /project-status project-status-inactive[^>]*><i><\/i>Inactive/);
+  assert.doesNotMatch(projectsHtml, /Enshrouded|project-current-server/);
   assert.doesNotMatch(projectsHtml, /Vitality Guild Tools/);
 });
 
